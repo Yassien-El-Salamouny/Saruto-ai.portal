@@ -1,204 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Saruto AI Workspace</title>
-    <link rel="icon" type="image/svg+xml" href="assets/Boundless.svg">
-    <style>
-        :root {
-            --bg-color: #000000;
-            --surface-color: rgba(10, 15, 26, 0.75);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            height: 100vh;
-            height: 100dvh;
-            width: 100vw;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            overflow: hidden;
-            padding-bottom: clamp(20px, 4vh, 45px);
-        }
-
-        #gargantua {
-            position: absolute;
-            top: 38%;
-            left: 50%;
-            width: 100vw;
-            height: 100vh;
-            object-fit: contain;
-            transform: translate(-50%, -50%);
-            z-index: 1;
-            pointer-events: none;
-            filter: grayscale(100%) brightness(1.2) contrast(1.1);
-        }
-
-        .portal-card {
-            position: relative;
-            z-index: 10;
-            background: var(--surface-color);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1.4rem 1.8rem;
-            width: min(350px, 88vw);
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-            will-change: transform, opacity;
-            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .brand-logo {
-            width: 85px;
-            height: auto;
-            margin: 0 auto 0.5rem auto;
-            display: block;
-        }
-
-        .title {
-            font-size: clamp(1.1rem, 3.8vw, 1.25rem);
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            margin-bottom: 0.2rem;
-            color: var(--text-primary);
-        }
-
-        .subtitle {
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.1rem;
-        }
-
-        .progress-wrapper {
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            height: 6px;
-            border-radius: 999px;
-            overflow: hidden;
-            position: relative;
-            margin-bottom: 0.9rem;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #475569, #e2e8f0, #ffffff);
-            border-radius: 999px;
-            will-change: width;
-            transition: width 0.3s ease-out;
-        }
-
-        .status-wrapper {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            font-family: monospace;
-        }
-
-        .status-text {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 210px;
-        }
-
-        .timer-text {
-            color: #f1f5f9;
-            font-weight: 600;
-        }
-
-        .warp-out .portal-card {
-            opacity: 0;
-            transform: translateY(15px) scale(0.95);
-        }
-
-        .warp-out #gargantua {
-            animation: gargantuaCollapse 0.9s cubic-bezier(0.7, 0, 0.84, 0) forwards;
-        }
-
-        @keyframes gargantuaCollapse {
-            0% { transform: translate(-50%, -50%) scale(1); filter: grayscale(100%) brightness(1.2) contrast(1.1); opacity: 1; }
-            50% { transform: translate(-50%, -50%) scale(1.15); filter: grayscale(100%) brightness(3) contrast(1.1); opacity: 1; }
-            100% { transform: translate(-50%, -50%) scale(0); filter: grayscale(100%) brightness(10) contrast(1.1); opacity: 0; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="AI Workspace secure access portal">
+  <title>Saruto AI Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="assets/Boundless.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --surface: rgba(10, 15, 26, .78);
+      --border: rgba(255, 255, 255, .12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      margin: 0;
+      padding: 24px 16px clamp(20px, 4vh, 45px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #gargantua {
+      position: fixed;
+      top: 38%;
+      left: 50%;
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+      filter: grayscale(100%) brightness(1.2) contrast(1.1);
+    }
+    .portal-card {
+      position: relative;
+      z-index: 1;
+      width: min(350px, 88vw);
+      padding: 1.4rem 1.8rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .85);
+      transition: opacity .6s ease, transform .6s cubic-bezier(.16, 1, .3, 1);
+    }
+    .brand-logo { display: block; width: 85px; height: auto; margin: 0 auto .5rem; }
+    .title { margin: 0 0 .2rem; font-size: clamp(1.1rem, 3.8vw, 1.25rem); font-weight: 650; }
+    .subtitle { margin: 0 0 1.1rem; color: var(--muted); font-size: .78rem; }
+    .progress-wrapper {
+      height: 6px;
+      margin-bottom: .9rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 999px;
+      background: rgba(0,0,0,.6);
+    }
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #475569, #e2e8f0, #fff);
+      transition: width .12s linear;
+    }
+    .status-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font: .75rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .status-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .timer-text { flex: none; color: #f1f5f9; font-weight: 700; }
+    .warp-out .portal-card { opacity: 0; transform: translateY(15px) scale(.95); }
+    .warp-out #gargantua { animation: collapse .8s cubic-bezier(.7, 0, .84, 0) forwards; }
+    @keyframes collapse {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      50% { transform: translate(-50%, -50%) scale(1.15); filter: grayscale(100%) brightness(3); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(0); filter: grayscale(100%) brightness(10); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .warp-out #gargantua { animation: none; opacity: 0; }
+    }
+  </style>
 </head>
 <body>
+  <video id="gargantua" autoplay loop muted playsinline aria-hidden="true" preload="metadata">
+    <source src="assets/Black_hole.webm" type="video/webm">
+  </video>
 
-    <video id="gargantua" autoplay loop muted playsinline>
-        <source src="assets/Black_hole.webm" type="video/webm">
-    </video>
-
-    <div class="portal-card" id="card">
-        <img src="assets/Boundless.svg" alt="Saruto AI" class="brand-logo">
-        <h1 class="title">Saruto AI Workspace</h1>
-        <p class="subtitle">Always-On AI Infrastructure</p>
-        
-        <div class="progress-wrapper">
-            <div class="progress-fill" id="progress"></div>
-        </div>
-        
-        <div class="status-wrapper">
-            <span class="status-text" id="status">Initializing...</span>
-            <span class="timer-text" id="timer">0s</span>
-        </div>
+  <main class="portal-card" id="card">
+    <img src="assets/Boundless.svg" alt="Saruto AI" class="brand-logo">
+    <h1 class="title">Saruto AI Workspace</h1>
+    <p class="subtitle">Always-On AI Infrastructure</p>
+    <div class="progress-wrapper" aria-hidden="true">
+      <div class="progress-fill" id="progress"></div>
     </div>
+    <div class="status-wrapper" role="status" aria-live="polite">
+      <span class="status-text" id="status">Initializing...</span>
+      <span class="timer-text" id="timer">0s</span>
+    </div>
+  </main>
 
-    <script>
-    const progressEl = document.getElementById("progress");
-    const statusEl = document.getElementById("status");
-    const timerEl = document.getElementById("timer");
+  <script>
+    (() => {
+      'use strict';
 
-    // ===== REPLACE THIS WITH YOUR TAILSCALE FUNNEL URL =====
-    // For testing in Codespaces, use your Codespaces forwarded port URL.
-    // For production, use your Tailscale Funnel URL (e.g., https://saruto-ai.tailnet-name.ts.net)
-    const FUNNEL_URL = "https://saruto-ai.tailnet-name.ts.net";
+      const progressEl = document.getElementById('progress');
+      const statusEl = document.getElementById('status');
+      const timerEl = document.getElementById('timer');
+      const videoEl = document.getElementById('gargantua');
 
-    let elapsedSeconds = 0;
-    const totalSeconds = 10;
+      // Replace this example with the actual Tailscale Funnel URL before publishing.
+      const FUNNEL_URL = 'https://YOUR-TAILSCALE-FUNNEL-HOST.ts.net';
+      const TOTAL_MS = 10000;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    setInterval(() => {
-        elapsedSeconds++;
-        if (timerEl) timerEl.innerText = `${elapsedSeconds}s`;
-    }, 1000);
+      if (prefersReducedMotion && videoEl) {
+        videoEl.pause();
+        videoEl.removeAttribute('autoplay');
+      }
 
-    // Animate progress bar over 10 seconds
-    const progressInterval = setInterval(() => {
-        const progressVal = Math.min((elapsedSeconds / totalSeconds) * 100, 100);
-        if (progressEl) progressEl.style.width = `${progressVal}%`;
-        if (statusEl) statusEl.innerText = `Loading... (${elapsedSeconds}s)`;
-    }, 100);
+      let destination;
+      try {
+        destination = new URL(FUNNEL_URL);
+      } catch {
+        statusEl.textContent = 'Portal destination is not configured.';
+        return;
+      }
 
-    // Redirect after 10 seconds
-    setTimeout(() => {
-        clearInterval(progressInterval);
-        if (progressEl) progressEl.style.width = "100%";
-        if (statusEl) statusEl.innerText = "Ready! Redirecting...";
-        
-        document.body.classList.add("warp-out");
-        setTimeout(() => {
-            window.location.href = FUNNEL_URL;
-        }, 800);
-    }, 10000);
-    </script>
+      if (destination.protocol !== 'https:' || destination.hostname.toLowerCase().includes('your-') || destination.hostname.toLowerCase().includes('replace-me') || destination.hostname.toLowerCase().includes('example')) {
+        statusEl.textContent = 'Set the production HTTPS Funnel URL in index.html.';
+        return;
+      }
+
+      const start = performance.now();
+      let animationFrame = 0;
+
+      function update(now) {
+        const elapsed = Math.min(now - start, TOTAL_MS);
+        const percent = (elapsed / TOTAL_MS) * 100;
+        progressEl.style.width = `${percent}%`;
+        timerEl.textContent = `${Math.floor(elapsed / 1000)}s`;
+        statusEl.textContent = elapsed >= TOTAL_MS ? 'Ready! Redirecting...' : `Loading... (${Math.floor(elapsed / 1000)}s)`;
+
+        if (elapsed < TOTAL_MS) {
+          animationFrame = requestAnimationFrame(update);
+          return;
+        }
+
+        document.body.classList.add('warp-out');
+        window.setTimeout(() => window.location.replace(destination.href), prefersReducedMotion ? 0 : 800);
+      }
+
+      animationFrame = requestAnimationFrame(update);
+      window.addEventListener('pagehide', () => cancelAnimationFrame(animationFrame), { once: true });
+    })();
+  </script>
 </body>
 </html>
